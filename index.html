@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather Forecast</h1>
+            <p class="tagline">Get current weather conditions for any location</p>
+        </header>
+        
+        <main class="app-container">
+            <div class="location-section">
+                <div class="search-container">
+                    <h2>Search Location</h2>
+                    <div class="input-group">
+                        <input type="text" id="location-input" placeholder="Enter a city name (e.g., London, New York)">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="location-container">
+                    <div class="location-info">
+                        
+                        <button id="location-btn" class="location-btn">
+                            <i class="fas fa-map-marker-alt"></i> Get My Location
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="weather-display">
+                <div class="loading" id="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading weather data...
+                </div>
+                
+                <div class="error" id="error">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    <span id="error-message">Unable to fetch weather data</span>
+                    <button onclick="hideError()">OK</button>
+                </div>
+                
+                <div class="weather-data" id="weather-data">
+                    <div class="location-info">
+                        <h2 id="city-name">-</h2>
+                        <p id="current-date">-</p>
+                    </div>
+                    
+                    <div class="current-weather">
+                        <div class="temperature-section">
+                            <div class="current-temp">
+                                <span id="temperature">-</span>
+                                <span class="unit">°C</span>
+                            </div>
+                            <div class="weather-condition" id="weather-condition">-</div>
+                        </div>
+                        
+                        <div class="weather-icon">
+                            <i id="weather-icon" class="fas fa-sun"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-card">
+                            <i class="fas fa-temperature-high"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Feels Like</span>
+                                <span id="feels-like" class="detail-value">- °C</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <i class="fas fa-tint"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Humidity</span>
+                                <span id="humidity" class="detail-value">- %</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <i class="fas fa-wind"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind Speed</span>
+                                <span id="wind-speed" class="detail-value">- km/h</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <i class="fas fa-compress-alt"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Pressure</span>
+                                <span id="pressure" class="detail-value">- hPa</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <i class="fas fa-eye"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Visibility</span>
+                                <span id="visibility" class="detail-value">- km</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <i class="fas fa-sun"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">UV Index</span>
+                                <span id="uv-index" class="detail-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-cards" id="forecast-cards">
+                    <!-- Forecast cards will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="api-info">
+                <p>Weather data provided by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap API</a></p>
+                <p class="note"></p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Weather Forecast App &copy; <span id="current-year"></span> | Built with HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
